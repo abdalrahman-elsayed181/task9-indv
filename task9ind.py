@@ -34,6 +34,18 @@ parameters2 = {
 }
 
 def main_code(left_img, right_img , parameters):    
+    fx = parameters["fx"]
+    fy = parameters["fy"]
+    baseline = parameters["baseline"]
+    width = parameters["width"]
+    height = parameters["height"]
+    num_disparities = parameters["num_disparities"]
+    cy = parameters["cy"]
+    cx = parameters["cx"]
+    doffs = parameters["cx"]
+
+
+    
     #--------------reading the pics grayscale------
 
     left_photo = cv2.imread(left_img,cv2.IMREAD_GRAYSCALE)
@@ -53,7 +65,7 @@ def main_code(left_img, right_img , parameters):
         255,
         cv2.NORM_MINMAX
         )
-        
+
     # changing the data type so we can use it in applycolormap
 
     normalized_disparity = normalized_disparity.astype(np.uint8)
@@ -65,17 +77,17 @@ def main_code(left_img, right_img , parameters):
     cv2.waitKey(0)                 #to keep showing the until pressing any key
     cv2.destroyAllWindows()
     x = 200
-    y = 300
-    d = disparity[y, x]
+    y = 400
+    d = disparity[y, x] / 16.0
     if d > 0 :
-        depth = depth = (fx * baseline) / (d + doffs)
+        depth = (fx * baseline) / (d + doffs)
         print("Pixel:", (x, y))
         print("Disparity:", d)
         print("Depth:", depth, "meters")
     else:
         print("this pixel has invalid disparity ")
 
-
+main_code("im2.png" ,"im3.png" ,parameters2)
 
 
 
