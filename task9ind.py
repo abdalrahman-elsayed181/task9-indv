@@ -42,7 +42,7 @@ def main_code(left_img, right_img , parameters):
     num_disparities = parameters["num_disparities"]
     cy = parameters["cy"]
     cx = parameters["cx"]
-    doffs = parameters["cx"]
+    doffs = parameters["doffs"]
 
 
     
@@ -76,8 +76,8 @@ def main_code(left_img, right_img , parameters):
     cv2.imshow("h",heatmap_image)
     cv2.waitKey(0)                 #to keep showing the until pressing any key
     cv2.destroyAllWindows()
-    x = 200
-    y = 400
+    x = 1000
+    y = 800
     d = disparity[y, x] / 16.0
     if d > 0 :
         depth = (fx * baseline) / (d + doffs)
@@ -87,6 +87,7 @@ def main_code(left_img, right_img , parameters):
     else:
         print("this pixel has invalid disparity ")
 
+main_code("im0.png" ,"im1.png" ,parameters1)
 main_code("im2.png" ,"im3.png" ,parameters2)
 
 
